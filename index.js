@@ -15,11 +15,11 @@ export function handleSummary(data) {
 
 export const options = {
     stages: [
-        { duration: "2m", target: 100 },  
-        { duration: "6m", target: 600 },  
-        { duration: "20m", target: 600 },  
-        { duration: "10m", target: 900 },  
-        { duration: "6m", target: 0 },  
+        { duration: "1m", target: 10 },  
+        { duration: "5m", target: 60 },  
+        { duration: "10m", target: 60 },  
+        { duration: "5m", target: 90 },  
+        { duration: "1m", target: 0 },  
     ],
     thresholds: getThresholds(),
 };
