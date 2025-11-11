@@ -1,90 +1,90 @@
-# 🚀 Testes de Performance com K6, InfluxDB e Grafana
+# 🚀 Performance Testing with K6, InfluxDB and Grafana
 
-Este projeto realiza **testes de carga e performance** utilizando o **K6**, com armazenamento dos resultados no **InfluxDB** e visualização no **Grafana**.
-
----
-
-## 📌 **Pré-requisitos**
-Antes de rodar os testes, certifique-se de que tenha instalado:
-- **Docker Desktop** 🐳 ([Baixar aqui](https://www.docker.com/get-started))
-- **Node.js** ⚡ ([Baixar aqui](https://nodejs.org/))
-- **K6** ([Instalar via CLI](https://k6.io/docs/getting-started/installation/))
+This project performs **load and performance testing** using **K6**, with results stored in **InfluxDB** and visualized in **Grafana**.
 
 ---
 
-## ⚙️ **Configuração do Projeto**
-Agora, siga os passos abaixo para configurar o ambiente corretamente:
+## 📌 **Prerequisites**
+Before running the tests, make sure you have installed:
+- **Docker Desktop** 🐳 ([Download here](https://www.docker.com/get-started))
+- **Node.js** ⚡ ([Download here](https://nodejs.org/))
+- **K6** ([Install via CLI](https://k6.io/docs/getting-started/installation/))
 
-### **1️⃣ Clone o repositório e entre na pasta do projeto**
+---
+
+## ⚙️ **Project Setup**
+Now, follow the steps below to set up the environment correctly:
+
+### **1️⃣ Clone the repository and navigate to the project folder**
 ```sh
-git clone https://github.com/seu-repositorio/testes-k6.git
+git clone https://github.com/your-repository/testes-k6.git
 cd testes-k6
 ```
 
-## 🚀 Como Executar os Testes
+## 🚀 How to Run the Tests
 
-Agora que tudo está configurado, você pode rodar testes de carga e monitoramento no K6. Basta escolher um dos métodos abaixo:
+Now that everything is configured, you can run load tests and monitoring in K6. Just choose one of the methods below:
 
-1️⃣ Rodar o teste e enviar os resultados para o InfluxDB/Grafana
+1️⃣ Run the test and send the results to InfluxDB/Grafana
 k6 run --out influxdb=http://localhost:8086/k6 src/tests/test.js
 
-📊 Visualizar os Resultados no Grafana
-Após executar os testes e enviar os dados para o InfluxDB, você pode acessar o Grafana e visualizar os gráficos de desempenho.
+📊 Visualize the Results in Grafana
+After running the tests and sending the data to InfluxDB, you can access Grafana and view the performance charts.
 
-2️⃣ Acesse o Grafana abrindo o seguinte link no navegador:
+2️⃣ Access Grafana by opening the following link in your browser:
 http://localhost:3000
 
-3️⃣ Faça login com as credenciais padrão:
+3️⃣ Log in with the default credentials:
 
-Usuário: admin
-Senha: admin
+Username: admin
+Password: admin
 
-4️⃣ Verifique os principais painéis do Grafana:
-✔ Errors Per Second → Verifica a taxa de erros HTTP (429, 500, etc.)
-✔ Request Duration → Monitora os tempos de resposta das requisições
-✔ Success & Failures → Exibe a taxa de sucesso e falhas dos testes
-
----
-
-### **📌 Principais Componentes da Arquitetura**
-Cada arquivo tem um papel específico, garantindo modularidade e organização:
-
-#### **1️⃣ `config/` - Configuração e Gerenciamento de Métricas**
-📌 **Essa pasta contém arquivos que controlam as métricas e o comportamento dos testes.**  
-- **`metricas.js`** → Gerencia e envia métricas como tempos de resposta, falhas, taxa de sucesso e Apdex Score.
-- **`thresholds.js`** → Define critérios para abortar testes (exemplo: se a taxa de falhas for superior a 1%).
-- **`verifyResponse.js`** → Valida as respostas HTTP recebidas, registrando e monitorando falhas.
-
-#### **2️⃣ `tests/` - Implementação dos Testes K6**
-📌 **Contém os scripts usados para executar os testes de carga.**
-- **`test.js`** → Código principal dos testes, que chama as APIs definidas e registra as métricas.
-
-#### **3️⃣ `utils/` - Ferramentas Auxiliares**
-📌 **Scripts que facilitam a execução e manipulação das requisições**
-- **`httpRequest.js`** → Faz requisições HTTP, abstraindo a lógica para facilitar futuras modificações nos testes.
-
-#### **4️⃣ `reports/` - Relatórios Gerados**
-📌 **Após a execução dos testes, os relatórios de desempenho são armazenados aqui, facilitando a análise dos resultados.**
-
-#### **5️⃣ `docker-compose.yml` - Configuração do Ambiente**
-📌 **Arquivo que configura os containers do InfluxDB, Grafana e K6 para rodar os testes automaticamente.**
+4️⃣ Check the main Grafana dashboards:
+✔ Errors Per Second → Checks the rate of HTTP errors (429, 500, etc.)
+✔ Request Duration → Monitors response times of requests
+✔ Success & Failures → Shows the success and failure rate of tests
 
 ---
 
-### **📌 Fluxo de Execução da Arquitetura**
-1️⃣ O arquivo **`test.js`** inicia a execução dos testes.  
-2️⃣ As chamadas **HTTP são feitas pelo `httpRequest.js`**, que gerencia as requisições.  
-3️⃣ O **status HTTP e tempos de resposta são validados pelo `verifyResponse.js`**.  
-4️⃣ Os resultados são **registrados no `metricas.js`**, que envia os dados para o InfluxDB.  
-5️⃣ Se as regras do **`thresholds.js`** forem violadas, o **teste pode ser abortado automaticamente**.  
-6️⃣ Os resultados são visualizados em **tempo real no Grafana**.  
+### **📌 Main Architecture Components**
+Each file has a specific role, ensuring modularity and organization:
+
+#### **1️⃣ `config/` - Configuration and Metrics Management**
+📌 **This folder contains files that control metrics and test behavior.**  
+- **`metricas.js`** → Manages and sends metrics such as response times, failures, success rate, and Apdex Score.
+- **`thresholds.js`** → Defines criteria to abort tests (example: if the failure rate is above 1%).
+- **`verifyResponse.js`** → Validates received HTTP responses, recording and monitoring failures.
+
+#### **2️⃣ `tests/` - K6 Test Implementation**
+📌 **Contains the scripts used to execute load tests.**
+- **`test.js`** → Main test code that calls the defined APIs and records metrics.
+
+#### **3️⃣ `utils/` - Auxiliary Tools**
+📌 **Scripts that facilitate the execution and manipulation of requests**
+- **`httpRequest.js`** → Makes HTTP requests, abstracting the logic to facilitate future test modifications.
+
+#### **4️⃣ `reports/` - Generated Reports**
+📌 **After test execution, performance reports are stored here, making it easier to analyze the results.**
+
+#### **5️⃣ `docker-compose.yml` - Environment Configuration**
+📌 **File that configures the InfluxDB, Grafana, and K6 containers to run tests automatically.**
 
 ---
 
-### **📌 Benefícios da Arquitetura Modularizada**
-✅ **Separação de responsabilidades** → Código organizado e fácil de manter.  
-✅ **Reutilização de código** → Funções como `recordMetrics()` e `verifyResponse()` podem ser reutilizadas em diferentes testes.  
-✅ **Facilidade de escalar** → Podemos facilmente adicionar novos testes sem modificar a estrutura geral.  
-✅ **Monitoramento eficiente** → A integração com o InfluxDB e Grafana permite que os testes sejam analisados em tempo real.  
+### **📌 Architecture Execution Flow**
+1️⃣ The **`test.js`** file initiates test execution.  
+2️⃣ **HTTP calls are made by `httpRequest.js`**, which manages the requests.  
+3️⃣ **HTTP status and response times are validated by `verifyResponse.js`**.  
+4️⃣ Results are **recorded in `metricas.js`**, which sends data to InfluxDB.  
+5️⃣ If the **`thresholds.js`** rules are violated, the **test can be aborted automatically**.  
+6️⃣ Results are visualized in **real-time in Grafana**.  
+
+---
+
+### **📌 Benefits of Modularized Architecture**
+✅ **Separation of concerns** → Organized and easy-to-maintain code.  
+✅ **Code reusability** → Functions like `recordMetrics()` and `verifyResponse()` can be reused in different tests.  
+✅ **Easy to scale** → We can easily add new tests without modifying the general structure.  
+✅ **Efficient monitoring** → Integration with InfluxDB and Grafana allows tests to be analyzed in real-time.  
 
 ---
